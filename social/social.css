@@ -1,0 +1,15 @@
+/* Shared social-card styles. Approved grade: luminosity blend into night blue + navy veil. */
+@import "../dist/fonts.css";
+@import "../dist/tokens.css";
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--font-text);-webkit-font-smoothing:antialiased}
+.card{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.paper{background:var(--color-paper);color:var(--color-ink)}
+.night{background:var(--color-night);color:var(--color-night-text)}
+/* Photo keeps its luminance; hue is night blue. A second navy veil matches the homepage hero depth without going charcoal. */
+.sky{position:absolute;inset:0;background-color:var(--color-night);background-image:url(../assets/city/skyline-b-hero.jpg);background-position:center 42%;background-size:cover;background-repeat:no-repeat;background-blend-mode:luminosity;filter:saturate(.8)}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(14 28 43/.70) 0%,rgb(14 28 43/.52) 40%,rgb(14 28 43/.80) 100%);mix-blend-mode:normal}
+.label{font-family:var(--font-mono);font-size:15px;letter-spacing:.18em;text-transform:uppercase}
+.display{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;line-height:1.02}
+.z{position:relative;z-index:1}
+.mark{display:block}

@@ -1,0 +1,17 @@
+/* Night-blue surface with the faint skyline (approved homepage-hero grade).
+   Usage: add class "band--night" to a section, or copy the ::before/::after recipe onto an existing selector
+   (personal-website does this on .hero so the layout is untouched). */
+:root { --image-skyline: url("../assets/city/skyline-b-hero.jpg"); }
+
+.band--night { position: relative; isolation: isolate; color: var(--color-night-text); }
+.band--night::before,
+.band--night::after {
+  content: ""; position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; margin-left: -50vw; pointer-events: none;
+}
+.band--night::before {
+  background:
+    linear-gradient(180deg, rgb(14 28 43 / 0.55) 0%, rgb(14 28 43 / 0.20) 38%, rgb(14 28 43 / 0.55) 100%),
+    var(--color-night) var(--image-skyline) center 42% / cover no-repeat;
+  filter: saturate(0.5);
+}
+.band--night::after { background: var(--color-night); opacity: 0.76; }

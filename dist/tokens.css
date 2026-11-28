@@ -1,0 +1,48 @@
+/* Andy's Brand Guidelines v0.1.0 · generated from tokens/tokens.json, do not edit */
+:root {
+  --color-paper: #f4ede2; /* page background */
+  --color-ink: #26221c; /* text and rules, 13.6:1 on paper */
+  --color-accent: #2f5644; /* brand green, paper only: hover, selection, italic phrase emphasis. 7.1:1 */
+  --color-muted: #6f675c; /* labels on paper, 4.8:1 (was #8c8377) */
+  --color-muted-strong: #5d564c; /* secondary body on paper, 6.2:1 */
+  --color-rule: #26221c;
+  --color-rule-soft: #ddd3c2;
+  --color-rule-softer: #e4dbc7;
+  --color-stroke: #c1b69d; /* decorative only (underlines) */
+  --color-surface-hover: #efe7db;
+  --color-night: #0e1c2b; /* night blue: homepage hero band, social covers */
+  --color-night-text: #f4ede2; /* cream on night, 14.8:1 */
+  --color-night-text-soft: #c5c0b5; /* secondary text on night, 9.5:1 */
+  --color-night-muted: #a0acb8; /* labels on night, 7.5:1 */
+  --color-night-emphasis: #ffffff; /* typographic emphasis on night (italic display), 17.2:1 */
+  --color-accent-on-night: #8fc0d8; /* links/hover on night ONLY, never display emphasis, 8.8:1 */
+  --color-night-rule: rgb(244 237 226 / 0.16);
+  --font-display: "Instrument Serif", Georgia, serif; /* display headlines only */
+  --font-text: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; /* body, sub-headings, UI */
+  --font-mono: "Courier Prime", ui-monospace, monospace; /* small uppercase labels, dates, meta only */
+  --text-display: clamp(52px, 11vw, 148px);
+  --text-h1: clamp(30px, 4vw, 58px);
+  --text-h2: clamp(22px, 2vw, 28px);
+  --text-lead: clamp(19px, 1.7vw, 24px);
+  --text-body: 17px;
+  --text-body-l: 19px;
+  --text-small: 15px;
+  --text-label: 14px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-full: 999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 200ms;
+  --dur-base: 350ms;
+  --dur-reveal: 800ms;
+}

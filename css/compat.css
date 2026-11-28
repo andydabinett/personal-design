@@ -1,0 +1,16 @@
+/* Maps personal-website's original variable names onto brand tokens. Load AFTER the site's own :root. */
+:root {
+  --bg: var(--color-paper);
+  --ink: var(--color-ink);
+  --accent: var(--color-accent);
+  --muted: var(--color-muted);
+  --muted-2: var(--color-muted-strong);
+  --rule: var(--color-rule);
+  --rule-soft: var(--color-rule-soft);
+  --rule-softer: var(--color-rule-softer);
+  --hover-bg: var(--color-surface-hover);
+  --stroke: var(--color-stroke);
+  --serif: var(--font-display);
+  --mono: var(--font-mono);
+  --sans: var(--font-text);
+}
