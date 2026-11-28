@@ -11,7 +11,7 @@ It is deliberately small: tokens, self-hosted fonts, one logo set, one skyline, 
 "dependencies": { "personal-design": "github:andydabinett/personal-design#v0.2.0" }
 ```
 ```css
-@import "personal-design/brand.css";   /* fonts + tokens + night band + header blend + scroll steps + personal mosaic */
+@import "personal-design/brand.css";   /* fonts + tokens + night band + header blend + scroll steps */
 @import "personal-design/compat.css";  /* only for personal-website's legacy var names */
 ```
 ```js
@@ -31,7 +31,6 @@ Assets resolve from the package, e.g. `personal-design/assets/logo/ad-ink.svg`.
 | `css/night.css` | Night-blue band with the faint skyline (`.band--night`) |
 | `css/header-blend.css`, `js/header-blend.js` | Sticky header that takes on the surface under it (night → white) |
 | `css/scroll-steps.css`, `js/scroll-steps.js` | Image-left / text-right story sections with focus fade |
-| `css/personal-mosaic.css` | Personal section: book-spine shelf + stack of night/grey/white cards |
 | `assets/logo/` | Underline AD set: ink, cream, night tile, avatar, favicons, apple-touch. See its README |
 | `assets/city/` | The approved skyline and `SOURCES.md` (credit and grade) |
 | `social/` | HTML templates: LinkedIn statement 1200×627, LinkedIn cover 1080×1350, X landscape 1600×900, og-image 1200×630. Render with `npm run render:social` (headless Chrome) → `out/`; `npm run render:docs` refreshes `docs/previews/` |

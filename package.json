@@ -1,6 +1,6 @@
 {
   "name": "personal-design",
-  "version": "0.3.0",
+  "version": "0.2.0",
   "description": "Andy's Brand Guidelines: tokens, fonts, logo, skyline and social templates for andydabinett.com and LinkedIn/X.",
   "type": "module",
   "license": "MIT",
@@ -19,8 +19,7 @@
     "./header-blend.css": "./css/header-blend.css",
     "./scroll-steps.css": "./css/scroll-steps.css",
     "./header-blend.js": "./js/header-blend.js",
-    "./scroll-steps.js": "./js/scroll-steps.js",
-    "./personal-mosaic.css": "./css/personal-mosaic.css"
+    "./scroll-steps.js": "./js/scroll-steps.js"
   },
   "files": [
     "dist",
