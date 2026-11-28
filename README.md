@@ -5,10 +5,21 @@ It is deliberately small: tokens, self-hosted fonts, one logo set, one skyline, 
 
 ![Type specimen](docs/previews/type-specimen.png)
 
+## Private repo and access
+This repo is **private**. Anything that installs it needs GitHub credentials that can read it.
+
+- **personal-website on Vercel** installs it with a fine-grained GitHub token stored in the Vercel project `personal-website` (team `andys-projects-96697abd`) as the sensitive env var `GH_PERSONAL_DESIGN_TOKEN`, set for Production and Preview.
+  - Token name: `Vercel personal-website personal-design`, owner `andydabinett`.
+  - Access: only this repo (`andydabinett/personal-design`), Contents read and write, Metadata read-only.
+  - Expiration: none.
+  - personal-website's `vercel.json` `installCommand` rewrites `https://github.com/` to use that token (`git config url.insteadOf`) and then runs `npm ci`. The token is never committed.
+- **Locally**, any GitHub login with access to this repo works (for example `gh auth setup-git`).
+- **Rotating the token**: regenerate it at [GitHub fine-grained tokens](https://github.com/settings/personal-access-tokens), update both Vercel entries of `GH_PERSONAL_DESIGN_TOKEN`, then redeploy.
+
 ## Use it
 ```jsonc
 // package.json
-"dependencies": { "personal-design": "github:andydabinett/personal-design#v0.2.0" }
+"dependencies": { "personal-design": "git+https://github.com/andydabinett/personal-design.git#v0.2.0" }
 ```
 ```css
 @import "personal-design/brand.css";   /* fonts + tokens + night band + header blend + scroll steps */
