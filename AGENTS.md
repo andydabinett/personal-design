@@ -4,10 +4,11 @@ This repo is **Andy's Brand Guidelines**. Before you design, restyle, or write a
 
 The short version:
 - Instrument Serif is for display headlines only. Inter is for everything else. Courier Prime is for labels.
-- There are two surfaces: paper `#f4ede2` and night blue `#0e1c2b` with the faint skyline.
+- There are two surfaces: light, which is white `#ffffff` with grey cards `#f2f0ee`, and night blue `#0e1c2b` with the faint skyline. Beige `#f4ede2` is cream, for text on night only.
+- The header blends with the surface under it. Story sections use scroll steps (image left, text right).
 - **No gold on blue.** On night blue, emphasis is cream or white italic only.
 - Copy comes only from Andy's site, verbatim. **Never invent stats.**
-- Website restyles are design-only: no layout changes, and keep the profile photo.
+- Website restyles are design-only: no layout changes (the one exception is Work Experience as scroll steps), and keep the profile photo.
 - Use the logo files in `assets/logo/` (underline AD). Never redraw them.
 
 To change a token, edit `tokens/tokens.json`, run `npm run build`, commit `dist/`, and tag a new version.
