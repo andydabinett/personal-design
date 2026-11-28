@@ -1,4 +1,4 @@
-/* Andy's Brand Guidelines v0.2.0 · generated from tokens/tokens.json, do not edit */
+/* Andy's Brand Guidelines v0.3.0 · generated from tokens/tokens.json, do not edit */
 :root {
   --color-paper: #ffffff; /* light page background (v0.2: was beige #f4ede2; now Rogo-style white, --marketing-bg #fff) */
   --color-surface: #f5f4f2; /* subtle warm-white surface: hover, player pill (Rogo --marketing-warm-white) */
@@ -42,6 +42,10 @@
   --space-7: 48px;
   --space-8: 64px;
   --space-9: 96px;
+  --space-section: clamp(80px, 12vh, 144px); /* v0.3: vertical padding of a page section, top and bottom. Rogo uses 80px mobile / 96px tablet+ (py-20 / py-24); we run slightly looser on tall screens */
+  --space-head: clamp(40px, 6vh, 64px); /* v0.3: gap from a section heading to its content (Rogo gap-16 = 64px) */
+  --space-item: clamp(20px, 3vh, 32px); /* v0.3: gap between items inside a section */
+  --space-step: clamp(520px, 88svh, 880px); /* v0.3: scroll-step height on desktop. Rogo's feature list steps are a fixed 350px beside a sticky card; ours are taller because each role carries its own screenshot. Mobile does not use it */
   --radius-none: 0;
   --radius-sm: 2px;
   --radius-md: 4px;

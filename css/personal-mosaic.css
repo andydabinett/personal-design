@@ -1,0 +1,75 @@
+/* Personal mosaic (v0.3): an editorial "about the person" section made of cards, no photos required.
+   One tall shelf card (books as spines) beside a stack of short cards: one night-blue lead card, grey cards, white cards.
+   Every word on it is copied from the owner's own page. Labels are mono caps taken from words already in the copy.
+   Markup:
+     <div class="mosaic">
+       <section class="mosaic-card mosaic-card--shelf">
+         <h3 class="mosaic-label">Recent Books</h3>
+         <ul class="shelf"><li class="spine spine--ink|green|night|stone|paper [spine--fav]" style="--h:520px">
+            <span class="spine-title">…</span><span class="spine-author">…</span><span class="spine-tag">Favorite</span></li>…</ul>
+       </section>
+       <div class="mosaic-stack">
+         <section class="mosaic-card mosaic-card--night"><p class="mosaic-label">…</p><p class="mosaic-lead">… <em>…</em></p></section>
+         <section class="mosaic-card mosaic-card--grey|--paper"><h3 class="mosaic-label">…</h3><p class="mosaic-body">…</p></section>
+         <div class="mosaic-pair">two small cards</div>
+       </div>
+     </div>
+   Desktop (>= 900px): shelf 7 cols, stack 5 cols. Below that everything stacks and spines become rows. */
+.mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-4, 16px); align-items: stretch; }
+.mosaic-card {
+  border-radius: var(--radius-media, 6px);
+  padding: clamp(22px, 2.4vw, 32px);
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-rule-soft);
+  color: var(--color-ink);
+  display: flex; flex-direction: column; gap: var(--space-4, 16px);
+}
+.mosaic-card--grey { background: var(--color-surface-card); box-shadow: none; }
+.mosaic-card--night { background: var(--color-night); color: var(--color-night-text); box-shadow: none; }
+.mosaic-label {
+  margin: 0; font: 400 12px/1.2 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-muted);
+}
+.mosaic-card--night .mosaic-label { color: var(--color-night-muted); }
+.mosaic-lead { margin: 0; font: 400 clamp(30px, 3.1vw, 42px)/1.12 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.mosaic-lead em { font-style: italic; color: var(--color-night-emphasis); }
+.mosaic-body { margin: 0; font: 400 17px/1.55 var(--font-text); color: var(--color-ink); text-wrap: pretty; }
+.mosaic-body a, .mosaic-lead a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-stroke); text-underline-offset: 4px;
+  transition: color var(--dur-base) var(--ease-out), text-decoration-color var(--dur-base) var(--ease-out); }
+.mosaic-body a:hover { color: var(--color-accent); text-decoration-color: var(--color-accent); }
+
+/* shelf */
+.mosaic-card--shelf { grid-column: 1 / span 7; gap: var(--space-5, 24px); justify-content: space-between; }
+.shelf {
+  list-style: none; margin: 0; padding: 0 0 14px; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px;
+  border-bottom: 3px solid var(--color-ink); flex: 1;
+}
+.spine {
+  writing-mode: vertical-rl; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start;
+  flex: 1 1 0; max-width: 84px; min-height: var(--h, 460px); padding: 22px 10px; gap: 6px; border-radius: 3px 3px 0 0;
+  background: var(--spine-bg); color: var(--spine-fg);
+  box-shadow: inset 0 0 0 1px var(--spine-edge, transparent);
+}
+.spine-title { font: 500 16px/1.25 var(--font-text); letter-spacing: 0; }
+.spine-author { font: 400 13px/1.25 var(--font-text); opacity: 0.78; }
+.spine-tag { font: 400 11px/1.2 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; margin-top: auto; }
+.spine--ink   { --spine-bg: var(--color-ink);   --spine-fg: var(--color-cream); }
+.spine--green { --spine-bg: var(--color-accent); --spine-fg: #ffffff; }
+.spine--night { --spine-bg: var(--color-night); --spine-fg: var(--color-night-text); }
+.spine--stone { --spine-bg: var(--color-surface-card); --spine-fg: var(--color-ink); --spine-edge: var(--color-rule-soft); }
+.spine--paper { --spine-bg: var(--color-paper); --spine-fg: var(--color-ink); --spine-edge: var(--color-stroke); }
+.spine--fav .spine-title { font-weight: 600; }
+
+/* right stack */
+.mosaic-stack { grid-column: 8 / span 5; display: grid; gap: var(--space-4, 16px); align-content: stretch; grid-auto-rows: auto; }
+.mosaic-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4, 16px); }
+.mosaic-card--night { min-height: 200px; justify-content: space-between; }
+
+@media (max-width: 899px) {
+  .mosaic-card--shelf, .mosaic-stack { grid-column: 1 / -1; }
+  .shelf { flex: none; flex-direction: column; align-items: stretch; border-bottom: 0; padding: 0; gap: 8px; }
+  .spine { flex: none; writing-mode: horizontal-tb; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; max-width: none; min-height: 0;
+    padding: 14px 16px; border-radius: 3px; }
+  .spine-title { font-size: 16px; }
+  .spine-tag { margin: 0 0 0 auto; }
+}
+@media (max-width: 480px) { .mosaic-pair { grid-template-columns: 1fr; } }

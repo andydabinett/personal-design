@@ -1,4 +1,4 @@
-/* Andy's Brand Guidelines v0.2.0 · generated from tokens/tokens.json, do not edit */
+/* Andy's Brand Guidelines v0.3.0 · generated from tokens/tokens.json, do not edit */
 export const tokens = {
   "color-paper": "#ffffff",
   "color-surface": "#f5f4f2",
@@ -42,6 +42,10 @@ export const tokens = {
   "space-7": "48px",
   "space-8": "64px",
   "space-9": "96px",
+  "space-section": "clamp(80px, 12vh, 144px)",
+  "space-head": "clamp(40px, 6vh, 64px)",
+  "space-item": "clamp(20px, 3vh, 32px)",
+  "space-step": "clamp(520px, 88svh, 880px)",
   "radius-none": "0",
   "radius-sm": "2px",
   "radius-md": "4px",
