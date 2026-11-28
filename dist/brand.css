@@ -1,4 +1,6 @@
-/* Andy's Brand Guidelines: one import for fonts + tokens + skyline image var. */
+/* Andy's Brand Guidelines: one import for fonts + tokens + night band + header blend + scroll steps. */
 @import "./fonts.css";
 @import "./tokens.css";
 @import "../css/night.css";
+@import "../css/header-blend.css";
+@import "../css/scroll-steps.css";

@@ -1,0 +1,28 @@
+/* Header blend (v0.2). A sticky header takes on the surface it sits over, like rogo.com:
+   - over the night-blue hero: transparent, cream text/logo/controls, no rule
+   - over light sections: solid white, ink text, 1px hairline under it
+   Markup: <header class="header-blend"> … ; page has a night surface marked [data-surface="night"] (e.g. the hero).
+   The night band should extend up behind the header (see css/night.css, --header-h) so the blend is seamless.
+   State: CSS defaults to night when the page contains a night surface (no flash before JS), and
+   js/header-blend.js adds .is-light once the night surface has scrolled out from under the header. */
+.header-blend {
+  position: sticky; top: 0; z-index: 20;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-hairline);
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+:root:has([data-surface="night"]) .header-blend:not(.is-light) {
+  background-color: transparent;
+  color: var(--color-night-text);
+  border-bottom-color: transparent;
+}
+/* once the page scrolls, a header still over night content gets a translucent night backdrop for legibility */
+:root:has([data-surface="night"]) .header-blend.is-floating:not(.is-light) {
+  background-color: rgb(14 28 43 / 0.82);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-blend { transition: none; }
+}

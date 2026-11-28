@@ -1,6 +1,6 @@
 {
   "name": "personal-design",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Andy's Brand Guidelines: tokens, fonts, logo, skyline and social templates for andydabinett.com and LinkedIn/X.",
   "type": "module",
   "license": "MIT",
@@ -15,11 +15,23 @@
     "./compat.css": "./css/compat.css",
     "./night.css": "./css/night.css",
     "./assets/*": "./assets/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./header-blend.css": "./css/header-blend.css",
+    "./scroll-steps.css": "./css/scroll-steps.css",
+    "./header-blend.js": "./js/header-blend.js",
+    "./scroll-steps.js": "./js/scroll-steps.js"
   },
-  "files": ["dist", "css", "assets", "licenses", "GUIDELINES.md"],
+  "files": [
+    "dist",
+    "css",
+    "js",
+    "assets",
+    "licenses",
+    "GUIDELINES.md"
+  ],
   "scripts": {
     "build": "node scripts/build-tokens.mjs",
-    "render:social": "bash scripts/render-social.sh"
+    "render:social": "bash scripts/render-social.sh",
+    "render:docs": "bash scripts/render-docs.sh"
   }
 }

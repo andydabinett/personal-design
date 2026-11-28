@@ -42,7 +42,9 @@ The Augeo DS shows what a full system carries: Figma-to-token sync, a core compo
 
 | Token | Value | Use / contrast |
 |---|---|---|
-| `--color-paper` | `#f4ede2` | page background |
+| `--color-paper` | `#ffffff` | page background (v0.2; was `#f4ede2`) |
+| `--color-surface` / `--color-surface-card` | `#f5f4f2` / `#f2f0ee` | hover, pills / media cards (v0.2) |
+| `--color-cream` | `#f4ede2` | text on night only (v0.2) |
 | `--color-ink` | `#26221c` | text, rules. 13.6:1 on paper |
 | `--color-accent` | `#2f5644` | brand green: hover, selection, italic emphasis. 7.1:1 |
 | `--color-muted` | `#6f675c` | labels. **Changed from `#8c8377`** (3.2:1 fails AA); now 4.8:1 |
@@ -141,6 +143,12 @@ personal-design/
 - **P1 (≈½ day):** site adopts (section 9), screenshot-diff home/projects/resume to confirm only the intended drift, preview deploy.
 - **P2 (≈1 day):** components extraction, social render script, three launch posts per size, new og-image.
 - **P3 (optional):** docs page, Tailwind preset, npm publish.
+
+## 11b. v0.2 changes (Andy's PR #5 review)
+
+- **Light surfaces go white like Rogo's.** Page `#ffffff`, cards `#f2f0ee`, hover/pills `#f5f4f2`. Beige `#f4ede2` is now cream, used only on night.
+- **The header blends with what is under it** (see GUIDELINES rule 12).
+- **Work Experience is restyled as scroll steps** (see GUIDELINES rule 13). This is the one approved layout change.
 
 ## 12. Status
 

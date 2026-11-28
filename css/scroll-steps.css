@@ -1,0 +1,42 @@
+/* Scroll steps (v0.2), after rogo.com's feature sections: media on the left in a soft grey card,
+   text on the right; as you scroll, the step in focus is full contrast and the others fade to light grey.
+   Markup:
+     <div class="scroll-steps">
+       <article class="scroll-step"> <figure class="scroll-step-media"><img …></figure> <div class="scroll-step-copy">…</div> </article>
+     </div>
+   js/scroll-steps.js marks the step nearest the reading line with .is-active (and sets .scroll-steps--live).
+   Without JS every step stays full contrast. Mobile (< 860px): media stacks above text, no sticky. */
+.scroll-steps { display: flex; flex-direction: column; }
+.scroll-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px clamp(40px, 5vw, 80px);
+  align-items: start;
+  padding-block: clamp(40px, 6vh, 72px);
+}
+.scroll-step-media {
+  position: sticky; top: calc(var(--header-h, 72px) + 24px);
+  margin: 0; padding: clamp(16px, 2.2vw, 32px);
+  background: var(--color-surface-card);
+  border-radius: var(--radius-media);
+  overflow: hidden;
+}
+.scroll-step-media img {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 0 var(--color-hairline), 0 12px 32px -18px rgb(21 21 21 / 0.25);
+}
+.scroll-step-copy { align-self: center; }
+.scroll-steps--live .scroll-step-copy,
+.scroll-steps--live .scroll-step-media { transition: color var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
+.scroll-steps--live .scroll-step:not(.is-active) .scroll-step-copy,
+.scroll-steps--live .scroll-step:not(.is-active) .scroll-step-copy * { color: var(--color-step-inactive) !important; text-decoration-color: currentColor; }
+.scroll-steps--live .scroll-step:not(.is-active) .scroll-step-media { opacity: 0.55; }
+@media (max-width: 859px) {
+  .scroll-step { grid-template-columns: minmax(0, 1fr); }
+  .scroll-step-media { position: static; }
+  .scroll-steps--live .scroll-step:not(.is-active) .scroll-step-media { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-steps--live .scroll-step-copy, .scroll-steps--live .scroll-step-media { transition: none; }
+}

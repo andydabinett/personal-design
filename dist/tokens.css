@@ -1,15 +1,18 @@
-/* Andy's Brand Guidelines v0.1.0 · generated from tokens/tokens.json, do not edit */
+/* Andy's Brand Guidelines v0.2.0 · generated from tokens/tokens.json, do not edit */
 :root {
-  --color-paper: #f4ede2; /* page background */
-  --color-ink: #26221c; /* text and rules, 13.6:1 on paper */
-  --color-accent: #2f5644; /* brand green, paper only: hover, selection, italic phrase emphasis. 7.1:1 */
-  --color-muted: #6f675c; /* labels on paper, 4.8:1 (was #8c8377) */
-  --color-muted-strong: #5d564c; /* secondary body on paper, 6.2:1 */
+  --color-paper: #ffffff; /* light page background (v0.2: was beige #f4ede2; now Rogo-style white, --marketing-bg #fff) */
+  --color-surface: #f5f4f2; /* subtle warm-white surface: hover, player pill (Rogo --marketing-warm-white) */
+  --color-surface-card: #f2f0ee; /* soft grey media card behind screenshots (Rogo --marketing-stone) */
+  --color-cream: #f4ede2; /* cream: text/marks on night blue only. No longer a page background */
+  --color-ink: #26221c; /* text and rules, 15.8:1 on white */
+  --color-accent: #2f5644; /* brand green, light surfaces only: hover, selection, italic phrase emphasis. 8.3:1 on white */
+  --color-muted: #6f675c; /* labels on light, 5.6:1 on white, 4.9:1 on surface-card */
+  --color-muted-strong: #5d564c; /* secondary body on light, 7.2:1 on white */
   --color-rule: #26221c;
-  --color-rule-soft: #ddd3c2;
-  --color-rule-softer: #e4dbc7;
-  --color-stroke: #c1b69d; /* decorative only (underlines) */
-  --color-surface-hover: #efe7db;
+  --color-rule-soft: #e7e5e4; /* hairline rules on white (was beige #ddd3c2) */
+  --color-rule-softer: #eeedec; /* faintest dividers (was #e4dbc7) */
+  --color-stroke: #c9c5c0; /* decorative underlines (was #c1b69d) */
+  --color-surface-hover: #f5f4f2; /* hover background (was #efe7db) */
   --color-night: #0e1c2b; /* night blue: homepage hero band, social covers */
   --color-night-text: #f4ede2; /* cream on night, 14.8:1 */
   --color-night-text-soft: #c5c0b5; /* secondary text on night, 9.5:1 */
@@ -17,6 +20,8 @@
   --color-night-emphasis: #ffffff; /* typographic emphasis on night (italic display), 17.2:1 */
   --color-accent-on-night: #8fc0d8; /* links/hover on night ONLY, never display emphasis, 8.8:1 */
   --color-night-rule: rgb(244 237 226 / 0.16);
+  --color-hairline: rgb(21 21 21 / 0.06); /* header bottom hairline on light (Rogo --marketing-hairline) */
+  --color-step-inactive: #b5b1ab; /* faded text of inactive scroll steps (decorative state, 2.1:1; active text is full contrast) */
   --font-display: "Instrument Serif", Georgia, serif; /* display headlines only */
   --font-text: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; /* body, sub-headings, UI */
   --font-mono: "Courier Prime", ui-monospace, monospace; /* small uppercase labels, dates, meta only */
@@ -41,6 +46,7 @@
   --radius-sm: 2px;
   --radius-md: 4px;
   --radius-full: 999px;
+  --radius-media: 6px; /* media/screenshot cards */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 200ms;
   --dur-base: 350ms;
