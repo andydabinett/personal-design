@@ -35,7 +35,7 @@ Assets resolve from the package, e.g. `personal-design/assets/logo/ad-ink.svg`.
 | `css/scroll-steps.css`, `js/scroll-steps.js` | Image-left / text-right story sections with focus fade |
 | `assets/logo/` | Underline AD set: ink, cream, night tile, avatar, favicons, apple-touch. See its README |
 | `assets/city/` | The approved skyline and `SOURCES.md` (credit and grade) |
-| `social/` | HTML templates: LinkedIn statement 1200×627, LinkedIn cover 1080×1350, X landscape 1600×900, og-image 1200×630, and a LinkedIn data-chart graphic (1080×1350 and 1200×627, night-blue or ice accent). Render with `npm run render:social` (headless Chrome) → `out/`; `npm run render:docs` refreshes `docs/previews/` |
+| `social/` | HTML templates: LinkedIn statement 1200×627, LinkedIn cover 1080×1350, X landscape 1600×900, og-image 1200×630, and a LinkedIn data-chart graphic (1080×1350 and 1200×627, ice accent by default, or night blue). Render with `npm run render:social` (headless Chrome) → `out/`; `npm run render:docs` refreshes `docs/previews/` |
 | `docs/previews/` | The approved previews |
 | `SPEC.md` | Full spec and the reasoning behind each choice |
 | `licenses/` | SIL OFL 1.1 for Instrument Serif, Inter, Courier Prime |
@@ -51,7 +51,7 @@ Assets resolve from the package, e.g. `personal-design/assets/logo/ad-ink.svg`.
 | Links | ink underline, green hover | `#8fc0d8` (8.8:1) |
 
 ## LinkedIn data charts
-The chart graphic is a warm `--color-surface` page in the style of a clean business presentation: Inter headline, one highlighted series in a single accent (night blue `#0e1c2b` by default, or ice `#8fc0d8`), grey comparison bars, a faint grid, an optional line chart, and the ink AD mark at the bottom right. Instrument Serif is not used here — the sans headline is the point of the format.
+The chart graphic is a warm `--color-surface` page in the style of a clean business presentation: Inter headline, one highlighted series in a single accent (ice, a deeper `#8fc0d8`-family fill, by default; night blue `#0e1c2b` as the alternate), grey comparison bars, a faint grid, an optional line chart, and the ink AD mark at the bottom right. Instrument Serif is not used here — the sans headline is the point of the format.
 
 To make a new chart, edit the config object and re-render:
 

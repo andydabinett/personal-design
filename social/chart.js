@@ -15,8 +15,8 @@
 
   function render(root, data) {
     if (!root) return;
-    const accent = root.getAttribute("data-accent") || "night";
-    root.dataset.accent = accent === "ice" ? "ice" : "night";
+    const accent = root.getAttribute("data-accent") || "ice";
+    root.dataset.accent = accent === "night" ? "night" : "ice";
     root.innerHTML = "";
 
     const title = el("h1", "chart-title");
@@ -85,8 +85,7 @@
       muted: cs.getPropertyValue("--color-muted-strong").trim() || cs.getPropertyValue("--color-muted").trim(),
       bar: cs.getPropertyValue("--color-stroke").trim(),
       grid: cs.getPropertyValue("--color-rule-soft").trim(),
-      font: cs.getPropertyValue("--font-text").trim(),
-      mono: cs.getPropertyValue("--font-mono").trim()
+      font: cs.getPropertyValue("--font-text").trim()
     };
   }
 

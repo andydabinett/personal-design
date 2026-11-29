@@ -12,5 +12,5 @@ cp "$ROOT/out/linkedin-cover-1080x1350.png" "$ROOT/docs/previews/social-linkedin
 cp "$ROOT/out/x-landscape-1600x900.png" "$ROOT/docs/previews/social-x-stat-1600x900.png"
 cp "$ROOT/out/linkedin-chart-1080x1350.png" "$ROOT/docs/previews/social-linkedin-chart-1080x1350.png"
 cp "$ROOT/out/linkedin-chart-1200x627.png" "$ROOT/docs/previews/social-linkedin-chart-1200x627.png"
-cp "$ROOT/out/linkedin-chart-ice-1080x1350.png" "$ROOT/docs/previews/social-linkedin-chart-ice-1080x1350.png"
+cp "$ROOT/out/linkedin-chart-night-1080x1350.png" "$ROOT/docs/previews/social-linkedin-chart-night-1080x1350.png"
 echo "social previews copied"

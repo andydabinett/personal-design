@@ -11,8 +11,9 @@
   display:flex;
   flex-direction:column;
 }
+.chart-card{--chart-accent:#6fa9c6} /* deeper step of ice #8fc0d8; the link token is too pale on --color-surface */
+.chart-card[data-accent=ice]{--chart-accent:#6fa9c6}
 .chart-card[data-accent=night]{--chart-accent:var(--color-night)}
-.chart-card[data-accent=ice]{--chart-accent:var(--color-accent-on-night)}
 .chart-title{
   font-family:var(--font-text);
   font-weight:600;
@@ -73,11 +74,12 @@
   min-height:0;
 }
 .chart-block-label{
-  font-family:var(--font-mono);
-  font-size:22px;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:var(--color-muted-strong);
+  font-family:var(--font-text);
+  font-weight:600;
+  font-size:28px;
+  letter-spacing:-.015em;
+  line-height:1.25;
+  color:var(--color-ink);
   margin:0 0 18px;
 }
 .chart-plot{
@@ -94,9 +96,10 @@
   gap:24px;
 }
 .chart-source{
-  font-family:var(--font-mono);
+  font-family:var(--font-text);
+  font-weight:400;
   font-size:20px;
-  letter-spacing:.03em;
+  letter-spacing:-.011em;
   color:var(--color-muted-strong);
   line-height:1.35;
 }
@@ -132,7 +135,7 @@
 }
 .is-landscape .chart-block--bar{flex:1.2}
 .is-landscape .chart-block--line{flex:.95}
-.is-landscape .chart-block-label{font-size:16px;letter-spacing:.1em;margin-bottom:12px}
+.is-landscape .chart-block-label{font-size:20px;letter-spacing:-.015em;margin-bottom:12px}
 .is-landscape .chart-source{font-size:16px}
 .is-landscape .chart-foot{margin-top:16px}
 .is-landscape .chart-mark{height:36px}
