@@ -46,5 +46,6 @@ window.CHART_SAMPLE = {
       { name: "Week 6", value: 9 }
     ]
   },
-  source: "Example data. Not a real statistic."
+  source: "Example data. Not a real statistic.",
+  handle: "@andydabinett"
 };

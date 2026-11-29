@@ -70,11 +70,7 @@
 
     const foot = el("div", "chart-foot");
     foot.appendChild(el("div", "chart-source", data.source || "Example data. Not a real statistic."));
-    const logo = document.createElement("img");
-    logo.className = "chart-mark";
-    logo.src = data.logo || "../assets/logo/ad-ink.svg";
-    logo.alt = "AD monogram";
-    foot.appendChild(logo);
+    foot.appendChild(el("div", "chart-handle", data.handle || "@andydabinett"));
 
     root.append(title, legend, stage, foot);
     void root.offsetHeight; // flush flex layout so SVG clientWidth/Height are real
@@ -354,7 +350,7 @@
     };
     const slop = 2;
 
-    root.querySelectorAll(".chart-title span, .chart-legend-label, .chart-legend-note, .chart-block-label, .chart-source").forEach((node) => {
+    root.querySelectorAll(".chart-title span, .chart-legend-label, .chart-legend-note, .chart-block-label, .chart-source, .chart-handle").forEach((node) => {
       const name = (node.className || node.tagName) + ":" + (node.textContent || "").trim();
       if (node.getClientRects().length > 1) errors.push(name + " wraps");
       if (node.scrollWidth > node.clientWidth + 1) errors.push(name + " overflows");
@@ -385,11 +381,11 @@
     });
 
     const source = root.querySelector(".chart-source");
-    const mark = root.querySelector(".chart-mark");
-    if (source && mark) {
+    const handle = root.querySelector(".chart-handle");
+    if (source && handle) {
       const a = source.getBoundingClientRect();
-      const b = mark.getBoundingClientRect();
-      if (a.right > b.left - slop) errors.push("source overlaps logo");
+      const b = handle.getBoundingClientRect();
+      if (a.right > b.left - slop) errors.push("source overlaps handle");
     }
 
     root.dataset.layoutCheck = errors.length ? "fail" : "ok";

@@ -51,7 +51,7 @@ Assets resolve from the package, e.g. `personal-design/assets/logo/ad-ink.svg`.
 | Links | ink underline, green hover | `#8fc0d8` (8.8:1) |
 
 ## LinkedIn data charts
-The chart graphic is a warm `--color-surface` page in the style of a clean business presentation: Inter headline, one highlighted series in a single accent (ice, a deeper `#8fc0d8`-family fill, by default; night blue `#0e1c2b` as the alternate), grey comparison bars, a faint grid, an optional line chart, and the ink AD mark at the bottom right. Instrument Serif is not used here — the sans headline is the point of the format.
+The chart graphic is a warm `--color-surface` page in the style of a clean business presentation: Inter headline, one highlighted series in a single accent (ice, a deeper `#8fc0d8`-family fill, by default; night blue `#0e1c2b` as the alternate), grey comparison bars, a faint grid, an optional line chart, and the `@andydabinett` handle at the bottom right. Instrument Serif is not used here — the sans headline is the point of the format.
 
 To make a new chart, edit the config object and re-render:
 

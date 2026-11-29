@@ -18,7 +18,7 @@ Aim to keep spacing on the 8px base grid. The template exposes these as CSS vari
 | Legend row gap | `--chart-legend-row` | 16px (2×) | 8px (1×) | Space between legend rows, still on the grid |
 | Legend gutter | `--chart-legend-gutter` | 16px (2×) | 16px (2×) | Horizontal space between swatch, label, and description |
 | Swatch | `--chart-swatch` | 16px | 16px | Square color mark |
-| Logo height | `--chart-mark` | 48px (6×) | 32px (4×) | Ink AD mark in the footer |
+| Handle size | `--chart-text-handle` | 24px | 18px | `@andydabinett` wordmark in the footer, slightly larger than the source line |
 
 `--chart-legend-col` is not a fixed width. The legend is a three-column grid (swatch \| label \| description). The label column is `max-content`, so every description starts at the same x.
 
@@ -53,11 +53,11 @@ The description column should start at the same x on every row. Aim to keep labe
 
 ### Footer
 
-Prefer one row, pinned to the bottom of the content box: source line on the shared left edge, ink AD mark on the right, sharing a typographic baseline. Aim to keep the source line on one line.
+Prefer one row, pinned to the bottom of the content box: source line on the shared left edge, `@andydabinett` handle on the right, sharing a typographic baseline. The handle is Inter 600 in ink (`--color-ink`), slightly larger than the source line, and is set by the `handle` config field (default `@andydabinett`). Aim to keep both the source and the handle on one line.
 
 ### Type
 
-Inter only — no Courier Prime, no Instrument Serif. Section labels are Inter 600, sentence case, ink, at the same size as legend labels. The source line is Inter 400 in `--color-muted-strong`.
+Inter only — no Courier Prime, no Instrument Serif. Section labels are Inter 600, sentence case, ink, at the same size as legend labels. The source line is Inter 400 in `--color-muted-strong`. The footer handle is Inter 600 in ink.
 
 Minimum artboard sizes, so type stays readable when a 1080×1350 graphic is shown at ~390px:
 
@@ -67,6 +67,7 @@ Minimum artboard sizes, so type stays readable when a 1080×1350 graphic is show
 | Legend labels, section labels, value labels | 26px | 20px |
 | Legend descriptions, axis labels, category labels | 22px | 16px |
 | Source line | 20px | 16px |
+| Footer handle | 24px | 18px |
 
 Aim to keep category labels on one line and avoid collisions. If a full name does not fit its slot, the template first sizes down, then can fall back to a provided `short` name.
 
