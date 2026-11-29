@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Header blend: honor `html.has-night-hero` so the night header is the default from the first tag, without waiting for `:has([data-surface="night"])`. `header-blend.js` no longer sticks `.is-light` when a pre-CSS layout measurement misses the hero at the top of the page.
+
+
 ## v0.2.0 (2026-11-28)
 Lessons from Andy's review of the site redesign (personal-website PR #5), after rogo.com:
 - **Light background goes white.** `--color-paper` changes from `#f4ede2` to `#ffffff` (Rogo `--marketing-bg`). New tokens: `--color-surface` `#f5f4f2` (Rogo warm-white) and `--color-surface-card` `#f2f0ee` (Rogo stone). Beige survives as `--color-cream`, for night text only. Rules and strokes are retuned to neutral (`#e7e5e4`, `#eeedec`, `#c9c5c0`), and a `--color-hairline` token is added. Muted `#6f675c` re-checked: 5.6:1 on white.
