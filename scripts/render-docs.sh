@@ -10,4 +10,7 @@ bash "$ROOT/scripts/render-social.sh" >/dev/null
 cp "$ROOT/out/linkedin-statement-1200x627.png" "$ROOT/docs/previews/social-linkedin-statement-1200x627.png"
 cp "$ROOT/out/linkedin-cover-1080x1350.png" "$ROOT/docs/previews/social-linkedin-cover-1080x1350.png"
 cp "$ROOT/out/x-landscape-1600x900.png" "$ROOT/docs/previews/social-x-stat-1600x900.png"
+cp "$ROOT/out/linkedin-chart-1080x1350.png" "$ROOT/docs/previews/social-linkedin-chart-1080x1350.png"
+cp "$ROOT/out/linkedin-chart-1200x627.png" "$ROOT/docs/previews/social-linkedin-chart-1200x627.png"
+cp "$ROOT/out/linkedin-chart-ice-1080x1350.png" "$ROOT/docs/previews/social-linkedin-chart-ice-1080x1350.png"
 echo "social previews copied"
