@@ -68,7 +68,7 @@ window.CHART = {
 npm run render:social   # writes out/linkedin-chart-1080x1350.png (and the other sizes)
 ```
 
-The headline is always the first element — nothing sits above it. The shipped sample is deliberately fictional, marked **Example data** only in the source line. Never invent real-looking stats.
+The headline is always the first element — nothing sits above it. Spacing and typography guidelines (directional, not hard requirements) are in **[social/README.md](social/README.md)** under **LinkedIn graphic layout guidelines**. The shipped sample is deliberately fictional, marked **Example data** only in the source line. Never invent real-looking stats.
 
 ## Licences
 - Code and tokens: MIT.

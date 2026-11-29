@@ -28,11 +28,11 @@ window.CHART_SAMPLE = {
     label: "Units shipped, last quarter",
     highlight: "North Shop",
     items: [
-      { name: "North Shop", value: 42 },
-      { name: "East Shop", value: 28 },
-      { name: "West Shop", value: 21 },
-      { name: "South Shop", value: 15 },
-      { name: "Harbor Shop", value: 11 }
+      { name: "North Shop", short: "North", value: 42 },
+      { name: "East Shop", short: "East", value: 28 },
+      { name: "West Shop", short: "West", value: 21 },
+      { name: "South Shop", short: "South", value: 15 },
+      { name: "Harbor Shop", short: "Harbor", value: 11 }
     ]
   },
   line: {

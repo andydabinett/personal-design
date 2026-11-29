@@ -8,15 +8,30 @@
       console.error("Set window.CHART or include chart-sample.js");
       return;
     }
-    const start = () => render(document.getElementById("chart"), data);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
-    else start();
+    const start = () => {
+      try {
+        render(document.getElementById("chart"), data);
+      } catch (err) {
+        const root = document.getElementById("chart");
+        if (root) {
+          root.dataset.layoutCheck = "fail";
+          root.dataset.layoutErrors = "render error: " + (err && err.message ? err.message : String(err));
+        }
+        console.error(err);
+      }
+    };
+    start();
+    if (document.fonts && document.fonts.ready && document.fonts.status !== "loaded") {
+      document.fonts.ready.then(start);
+    }
   }
 
   function render(root, data) {
     if (!root) return;
     const accent = root.getAttribute("data-accent") || "ice";
     root.dataset.accent = accent === "night" ? "night" : "ice";
+    root.removeAttribute("data-layout-check");
+    root.removeAttribute("data-layout-errors");
     root.innerHTML = "";
 
     const title = el("h1", "chart-title");
@@ -25,32 +40,32 @@
 
     const legend = el("div", "chart-legend");
     for (const item of data.legend || []) {
-      const row = el("div", "chart-legend-item");
       const swatch = el("i", "chart-swatch");
       if ((item.key || item.swatch) === "accent") swatch.classList.add("is-accent");
-      const copy = el("div", "chart-legend-copy");
-      copy.appendChild(el("div", "chart-legend-label", item.label || ""));
-      if (item.note) copy.appendChild(el("div", "chart-legend-note", item.note));
-      row.append(swatch, copy);
-      legend.appendChild(row);
+      legend.appendChild(swatch);
+      legend.appendChild(el("div", "chart-legend-label", item.label || ""));
+      legend.appendChild(el("div", "chart-legend-note", item.note || ""));
     }
 
     const stage = el("div", "chart-stage");
     const colors = readColors(root);
+    const sizes = readSizes(root);
+    const compact = root.classList.contains("is-landscape");
+    const svgs = [];
 
     if (data.bar) {
       const block = chartBlock(data.bar.label, "bar");
       const svg = plotSvg();
       block.appendChild(svg);
       stage.appendChild(block);
-      requestAnimationFrame(() => drawBar(svg, data.bar, colors, root.classList.contains("is-landscape")));
+      svgs.push(() => drawBar(svg, data.bar, colors, sizes, compact));
     }
     if (data.line) {
       const block = chartBlock(data.line.label, "line");
       const svg = plotSvg();
       block.appendChild(svg);
       stage.appendChild(block);
-      requestAnimationFrame(() => drawLine(svg, data.line, colors, root.classList.contains("is-landscape")));
+      svgs.push(() => drawLine(svg, data.line, colors, sizes, compact));
     }
 
     const foot = el("div", "chart-foot");
@@ -62,6 +77,9 @@
     foot.appendChild(logo);
 
     root.append(title, legend, stage, foot);
+    void root.offsetHeight; // flush flex layout so SVG clientWidth/Height are real
+    svgs.forEach((fn) => fn());
+    checkLayout(root);
   }
 
   function chartBlock(label, kind) {
@@ -84,9 +102,28 @@
       ink: cs.getPropertyValue("--color-ink").trim(),
       muted: cs.getPropertyValue("--color-muted-strong").trim() || cs.getPropertyValue("--color-muted").trim(),
       bar: cs.getPropertyValue("--color-stroke").trim(),
-      grid: cs.getPropertyValue("--color-rule-soft").trim(),
-      font: cs.getPropertyValue("--font-text").trim()
+      grid: cs.getPropertyValue("--color-rule-soft").trim()
     };
+  }
+
+  function readSizes(root) {
+    const cs = getComputedStyle(root);
+    const num = (name, fallback) => {
+      const v = parseFloat(cs.getPropertyValue(name));
+      return Number.isFinite(v) ? v : fallback;
+    };
+    const grid = num("--chart-grid", 8);
+    return {
+      grid,
+      value: num("--chart-text-value", 28),
+      cat: num("--chart-text-cat", 24),
+      axis: num("--chart-text-axis", 22),
+      catMin: num("--chart-text-axis", 22)
+    };
+  }
+
+  function snap(n, grid) {
+    return Math.ceil(n / grid) * grid;
   }
 
   function formatValue(value, spec) {
@@ -126,36 +163,78 @@
     return ticks(max, preferFewer ? 2 : 3);
   }
 
-  function drawBar(svg, series, colors, compact) {
-    const items = series.items || [];
+  function measureText(label, size, weight) {
+    const svg = document.createElementNS(NS, "svg");
+    svg.style.cssText = "position:absolute;left:-9999px;top:-9999px;width:0;height:0";
+    const node = text(0, 0, label, "#000", size, "start");
+    if (weight) node.setAttribute("font-weight", weight);
+    svg.appendChild(node);
+    document.body.appendChild(svg);
+    const w = node.getBBox().width;
+    svg.remove();
+    return w;
+  }
+
+  function fitLabel(full, short, slot, startSize, minSize) {
+    let size = startSize;
+    while (size >= minSize) {
+      if (measureText(full, size) <= slot) return { text: full, size };
+      size -= 1;
+    }
+    if (short && short !== full) {
+      size = startSize;
+      while (size >= minSize) {
+        if (measureText(short, size) <= slot) return { text: short, size };
+        size -= 1;
+      }
+      return { text: short, size: minSize };
+    }
+    return { text: full, size: minSize };
+  }
+
+  function axisColumn(tickLabels, sizes) {
+    const widest = Math.max(0, ...tickLabels.map((s) => measureText(s, sizes.axis)));
+    return snap(widest, sizes.grid) + sizes.grid * 2;
+  }
+
+  function sizeSvg(svg) {
     const w = svg.clientWidth || 800;
     const h = svg.clientHeight || 360;
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
     svg.setAttribute("width", w);
     svg.setAttribute("height", h);
+    return { w, h };
+  }
 
+  function drawBar(svg, series, colors, sizes, compact) {
+    const items = series.items || [];
+    const { w, h } = sizeSvg(svg);
     const values = items.map((d) => Number(d.value) || 0);
     const max = series.max || niceMax(Math.max(0, ...values) * 1.12);
     const yTicks = niceTicks(max, true);
+    const tickLabels = yTicks.filter((t) => t !== 0).map(formatTick);
 
-    const padL = compact ? 52 : 72;
-    const padR = compact ? 8 : 12;
-    const padT = compact ? 36 : 48;
-    const padB = compact ? 44 : 64;
+    const padL = axisColumn(tickLabels, sizes);
+    const padR = sizes.grid;
+    const padT = snap(sizes.value + sizes.grid, sizes.grid);
+    const padB = snap(sizes.cat + sizes.grid * 2, sizes.grid);
     const plotW = w - padL - padR;
     const plotH = h - padT - padB;
     const n = Math.max(items.length, 1);
-    const gap = plotW / n;
-    const barW = Math.min(compact ? 52 : 68, Math.max(22, gap * 0.4));
-    const axisSize = compact ? 16 : 22;
-    const valueSize = compact ? 20 : 28;
-    const catSize = compact ? 16 : 26;
+    const slot = plotW / n;
+    const barW = Math.min(compact ? 48 : 64, Math.max(sizes.grid * 3, slot * 0.36));
+    const slotPad = sizes.grid;
+    const fits = items.map((item) =>
+      fitLabel(item.name, item.short, slot - slotPad, sizes.cat, sizes.catMin)
+    );
+    const catSize = Math.min(sizes.cat, ...fits.map((f) => f.size));
 
     for (const t of yTicks) {
       const y = padT + plotH - (t / max) * plotH;
       svg.appendChild(line(padL, y, w - padR, y, colors.grid, 1));
       if (t === 0) continue;
-      const label = text(padL - 12, y + 7, formatTick(t), colors.muted, axisSize, "end");
+      const label = text(0, y + sizes.axis * 0.35, formatTick(t), colors.muted, sizes.axis, "start");
+      label.setAttribute("data-role", "axis");
       svg.appendChild(label);
     }
 
@@ -166,55 +245,60 @@
       const v = Number(item.value) || 0;
       const highlighted = item.highlight === true || item.name === series.highlight;
       const bh = (v / max) * plotH;
-      const x = padL + gap * (i + 0.5) - barW / 2;
+      const cx = padL + slot * (i + 0.5);
+      const x = cx - barW / 2;
       const y = baseline - bh;
-      const r = svgEl("rect", {
-        x: x,
-        y: y,
-        width: barW,
-        height: Math.max(0, bh),
-        fill: highlighted ? colors.accent : colors.bar
-      });
-      svg.appendChild(r);
-      const val = text(
-        x + barW / 2,
-        y - (compact ? 10 : 14),
-        formatValue(v, series),
-        colors.ink,
-        valueSize,
-        "middle"
-      );
-      val.setAttribute("font-weight", "500");
-      svg.appendChild(val);
       svg.appendChild(
-        text(x + barW / 2, baseline + (compact ? 24 : 34), item.name, colors.muted, catSize, "middle")
+        svgEl("rect", {
+          x,
+          y,
+          width: barW,
+          height: Math.max(0, bh),
+          fill: highlighted ? colors.accent : colors.bar
+        })
       );
+      const val = text(cx, y - sizes.grid, formatValue(v, series), colors.ink, sizes.value, "middle");
+      val.setAttribute("font-weight", "500");
+      val.setAttribute("data-role", "value");
+      svg.appendChild(val);
+      const cat = text(cx, baseline + snap(catSize + sizes.grid, sizes.grid), fits[i].text, colors.muted, catSize, "middle");
+      cat.setAttribute("data-role", "cat");
+      svg.appendChild(cat);
     });
   }
 
-  function drawLine(svg, series, colors, compact) {
+  function drawLine(svg, series, colors, sizes, compact) {
     const points = series.points || [];
-    const w = svg.clientWidth || 800;
-    const h = svg.clientHeight || 240;
-    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-    svg.setAttribute("width", w);
-    svg.setAttribute("height", h);
-
+    const { w, h } = sizeSvg(svg);
     const values = points.map((d) => Number(d.value) || 0);
     const max = series.max || niceMax(Math.max(0, ...values) * 1.18);
     const yTicks = niceTicks(max, true);
-    const valueSize = compact ? 20 : 28;
-    const catSize = compact ? 16 : 26;
 
     // No y-axis numbers on the line chart: every point already has a value label.
-    const padL = compact ? 22 : 28;
-    const padR = compact ? 22 : 28;
-    const padT = compact ? 32 : 44;
-    const padB = compact ? 40 : 58;
+    // Inset the first and last labels so they stay inside the plot.
+    const names = points.map((p) => p.name);
+    const n = points.length;
+    const roughSlot = n > 1 ? (w - sizes.grid * 4) / (n - 1) : w;
+    const fits = names.map((name, i) => {
+      const short = points[i].short;
+      const available = i === 0 || i === n - 1 ? Math.max(sizes.grid * 8, roughSlot * 0.7) : roughSlot - sizes.grid;
+      return fitLabel(name, short, available, sizes.cat, sizes.catMin);
+    });
+    const catSize = Math.min(sizes.cat, ...fits.map((f) => f.size));
+    const firstW = n ? measureText(fits[0].text, catSize) : 0;
+    const lastW = n ? measureText(fits[n - 1].text, catSize) : 0;
+    const padL = snap(Math.max(sizes.grid * 2, firstW / 2 + sizes.grid), sizes.grid);
+    const padR = snap(Math.max(sizes.grid * 2, lastW / 2 + sizes.grid), sizes.grid);
+    const padT = snap(sizes.value + sizes.grid, sizes.grid);
+    const padB = snap(sizes.cat + sizes.grid * 2, sizes.grid);
     const plotW = w - padL - padR;
     const plotH = h - padT - padB;
-    const n = points.length;
     const step = n > 1 ? plotW / (n - 1) : 0;
+
+    for (const t of yTicks) {
+      const y = padT + plotH - (t / max) * plotH;
+      svg.appendChild(line(padL, y, w - padR, y, colors.grid, 1));
+    }
 
     const xy = points.map((p, i) => {
       const x = padL + (n === 1 ? plotW / 2 : i * step);
@@ -222,42 +306,104 @@
       return { x, y, p };
     });
 
-    for (const t of yTicks) {
-      const y = padT + plotH - (t / max) * plotH;
-      svg.appendChild(line(padL, y, w - padR, y, colors.grid, 1));
-    }
-
     if (xy.length) {
       const d = xy.map((p, i) => `${i ? "L" : "M"}${p.x} ${p.y}`).join(" ");
-      const path = svgEl("path", {
-        d,
-        fill: "none",
-        stroke: colors.accent,
-        "stroke-width": compact ? 2 : 2.5,
-        "stroke-linecap": "round",
-        "stroke-linejoin": "round"
-      });
-      svg.appendChild(path);
+      svg.appendChild(
+        svgEl("path", {
+          d,
+          fill: "none",
+          stroke: colors.accent,
+          "stroke-width": compact ? 2 : 2.5,
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round"
+        })
+      );
     }
 
-    const r = compact ? 4 : 5;
+    const r = Math.max(3, sizes.grid / 2);
     xy.forEach(({ x, y, p }, i) => {
       svg.appendChild(svgEl("circle", { cx: x, cy: y, r, fill: colors.accent }));
       let anchor = "middle";
       let lx = x;
-      if (compact && i === 0) { anchor = "start"; lx = x + 6; }
-      else if (compact && i === xy.length - 1) { anchor = "end"; lx = x - 2; }
-      const val = text(lx, y - (compact ? 14 : 18), formatValue(p.value, series), colors.ink, valueSize, anchor);
+      if (i === 0) {
+        anchor = "start";
+        lx = x;
+      } else if (i === xy.length - 1) {
+        anchor = "end";
+        lx = x;
+      }
+      const val = text(lx, y - sizes.grid * 1.5, formatValue(p.value, series), colors.ink, sizes.value, anchor);
       val.setAttribute("font-weight", "500");
+      val.setAttribute("data-role", "value");
       svg.appendChild(val);
-      svg.appendChild(text(x, padT + plotH + (compact ? 26 : 36), p.name, colors.muted, catSize, "middle"));
+      const cat = text(x, padT + plotH + snap(catSize + sizes.grid, sizes.grid), fits[i].text, colors.muted, catSize, "middle");
+      cat.setAttribute("data-role", "cat");
+      svg.appendChild(cat);
     });
+  }
+
+  function checkLayout(root) {
+    const errors = [];
+    const box = root.getBoundingClientRect();
+    const cs = getComputedStyle(root);
+    const content = {
+      left: box.left + parseFloat(cs.paddingLeft),
+      right: box.right - parseFloat(cs.paddingRight),
+      top: box.top + parseFloat(cs.paddingTop),
+      bottom: box.bottom - parseFloat(cs.paddingBottom)
+    };
+    const slop = 2;
+
+    root.querySelectorAll(".chart-title span, .chart-legend-label, .chart-legend-note, .chart-block-label, .chart-source").forEach((node) => {
+      const name = (node.className || node.tagName) + ":" + (node.textContent || "").trim();
+      if (node.getClientRects().length > 1) errors.push(name + " wraps");
+      if (node.scrollWidth > node.clientWidth + 1) errors.push(name + " overflows");
+      const r = node.getBoundingClientRect();
+      if (r.width === 0) return;
+      if (r.right > content.right + slop) errors.push(name + " overflows content box");
+      if (r.left < content.left - slop) errors.push(name + " left of content box");
+    });
+
+    root.querySelectorAll(".chart-plot").forEach((svg) => {
+      const vw = (svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) || svg.clientWidth;
+      const vh = (svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.height) || svg.clientHeight;
+      const cats = [];
+      svg.querySelectorAll("text").forEach((node) => {
+        const b = node.getBBox();
+        const label = "svg:" + (node.getAttribute("data-role") || "text") + ":" + (node.textContent || "").trim();
+        if (b.x < -slop || b.y < -slop || b.x + b.width > vw + slop || b.y + b.height > vh + slop) {
+          errors.push(label + " overflows plot");
+        }
+        if (node.getAttribute("data-role") === "cat") cats.push({ node, ...b, x2: b.x + b.width });
+      });
+      cats.sort((a, b) => a.x - b.x);
+      for (let i = 1; i < cats.length; i++) {
+        if (cats[i].x < cats[i - 1].x2 + 4) {
+          errors.push("category labels collide: " + cats[i - 1].node.textContent + " / " + cats[i].node.textContent);
+        }
+      }
+    });
+
+    const source = root.querySelector(".chart-source");
+    const mark = root.querySelector(".chart-mark");
+    if (source && mark) {
+      const a = source.getBoundingClientRect();
+      const b = mark.getBoundingClientRect();
+      if (a.right > b.left - slop) errors.push("source overlaps logo");
+    }
+
+    root.dataset.layoutCheck = errors.length ? "fail" : "ok";
+    if (errors.length) {
+      root.dataset.layoutErrors = errors.join(" | ");
+      console.error("LAYOUT_CHECK_FAIL", errors);
+    } else {
+      root.removeAttribute("data-layout-errors");
+    }
   }
 
   function formatTick(t) {
     if (Number.isInteger(t)) return String(t);
-    const s = t.toFixed(2).replace(/\.?0+$/, "");
-    return s;
+    return t.toFixed(2).replace(/\.?0+$/, "");
   }
 
   function el(tag, className, textContent) {
@@ -291,6 +437,7 @@
   }
 
   window.renderChart = render;
+  window.checkChartLayout = checkLayout;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
