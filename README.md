@@ -1,7 +1,7 @@
 # Andy's Brand Guidelines
 
 A lightweight design system for Andy Dabinett's personal brand: [andydabinett.com](https://www.andydabinett.com/) plus LinkedIn and X visuals.
-It is deliberately small: tokens, self-hosted fonts, one logo set, one skyline, and four social templates. The rules for people and agents are in **[GUIDELINES.md](GUIDELINES.md)**.
+It is deliberately small: tokens, self-hosted fonts, one logo set, one skyline, and social templates (covers, statements, and a LinkedIn data-chart graphic). The rules for people and agents are in **[GUIDELINES.md](GUIDELINES.md)**.
 
 ![Type specimen](docs/previews/type-specimen.png)
 
@@ -35,7 +35,7 @@ Assets resolve from the package, e.g. `personal-design/assets/logo/ad-ink.svg`.
 | `css/scroll-steps.css`, `js/scroll-steps.js` | Image-left / text-right story sections with focus fade |
 | `assets/logo/` | Underline AD set: ink, cream, night tile, avatar, favicons, apple-touch. See its README |
 | `assets/city/` | The approved skyline and `SOURCES.md` (credit and grade) |
-| `social/` | HTML templates: LinkedIn statement 1200×627, LinkedIn cover 1080×1350, X landscape 1600×900, og-image 1200×630. Render with `npm run render:social` (headless Chrome) → `out/`; `npm run render:docs` refreshes `docs/previews/` |
+| `social/` | HTML templates: LinkedIn statement 1200×627, LinkedIn cover 1080×1350, X landscape 1600×900, og-image 1200×630, and a LinkedIn data-chart graphic (1080×1350 and 1200×627, ice accent by default, or night blue). Render with `npm run render:social` (headless Chrome) → `out/`; `npm run render:docs` refreshes `docs/previews/` |
 | `docs/previews/` | The approved previews |
 | `SPEC.md` | Full spec and the reasoning behind each choice |
 | `licenses/` | SIL OFL 1.1 for Instrument Serif, Inter, Courier Prime |
@@ -49,6 +49,26 @@ Assets resolve from the package, e.g. `personal-design/assets/logo/ad-ink.svg`.
 | Labels | `#6f675c` (5.6:1) | `#a0acb8` (7.5:1) |
 | Emphasis | italic, brand green `#2f5644` | italic, white `#ffffff` (17.2:1) |
 | Links | ink underline, green hover | `#8fc0d8` (8.8:1) |
+
+## LinkedIn data charts
+The chart graphic is a warm `--color-surface` page in the style of a clean business presentation: Inter headline, one highlighted series in a single accent (ice, a deeper `#8fc0d8`-family fill, by default; night blue `#0e1c2b` as the alternate), grey comparison bars, a faint grid, an optional line chart, and the ink AD mark at the bottom right. Instrument Serif is not used here — the sans headline is the point of the format.
+
+To make a new chart, edit the config object and re-render:
+
+```js
+// in the HTML file, before chart.js
+window.CHART = {
+  title: ["Your approved headline:", "second line"],
+  // ... copy the shape from social/chart-sample.js
+  source: "Source line. Use “Example data” unless every figure is approved."
+};
+```
+
+```bash
+npm run render:social   # writes out/linkedin-chart-1080x1350.png (and the other sizes)
+```
+
+The headline is always the first element — nothing sits above it. Spacing and typography guidelines (directional, not hard requirements) are in **[social/README.md](social/README.md)** under **LinkedIn graphic layout guidelines**. The shipped sample is deliberately fictional, marked **Example data** only in the source line. Never invent real-looking stats.
 
 ## Licences
 - Code and tokens: MIT.

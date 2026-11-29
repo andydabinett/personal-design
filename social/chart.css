@@ -1,0 +1,161 @@
+/* LinkedIn data-chart graphic. Spacing uses only the --chart-* tokens; see social/README.md. */
+.chart-page,
+.chart-card{
+  background:var(--color-surface);
+  color:var(--color-ink);
+}
+.chart-card{
+  --chart-grid:8px;
+  --chart-margin:calc(var(--chart-grid) * 10);
+  --chart-gap:calc(var(--chart-grid) * 5);
+  --chart-legend-row:calc(var(--chart-grid) * 2);
+  --chart-legend-gutter:calc(var(--chart-grid) * 2);
+  --chart-swatch:calc(var(--chart-grid) * 2);
+  --chart-mark:calc(var(--chart-grid) * 6);
+  --chart-accent:#6fa9c6; /* deeper step of ice #8fc0d8; the link token is too pale on --color-surface */
+  --chart-text-title:64px;
+  --chart-text-label:28px;
+  --chart-text-note:22px;
+  --chart-text-value:28px;
+  --chart-text-cat:24px;
+  --chart-text-axis:22px;
+  --chart-text-source:20px;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  padding:var(--chart-margin);
+  gap:var(--chart-gap);
+  box-sizing:border-box;
+}
+.chart-card[data-accent=ice]{--chart-accent:#6fa9c6}
+.chart-card[data-accent=night]{--chart-accent:var(--color-night)}
+
+.chart-title{
+  font-family:var(--font-text);
+  font-weight:600;
+  font-size:var(--chart-text-title);
+  letter-spacing:-.03em;
+  line-height:1.12;
+  color:var(--color-ink);
+  margin:0;
+}
+.chart-title span{display:block;white-space:nowrap}
+
+.chart-legend{
+  display:grid;
+  grid-template-columns:var(--chart-swatch) max-content 1fr;
+  column-gap:var(--chart-legend-gutter);
+  row-gap:var(--chart-legend-row);
+  align-items:baseline;
+  width:100%;
+}
+.chart-swatch{
+  width:var(--chart-swatch);
+  height:var(--chart-swatch);
+  flex:none;
+  background:var(--color-stroke);
+  align-self:center;
+}
+.chart-swatch.is-accent{background:var(--chart-accent)}
+.chart-legend-label{
+  font-family:var(--font-text);
+  font-weight:500;
+  font-size:var(--chart-text-label);
+  letter-spacing:-.015em;
+  color:var(--color-ink);
+  line-height:1.2;
+  white-space:nowrap;
+}
+.chart-legend-note{
+  font-family:var(--font-text);
+  font-weight:400;
+  font-size:var(--chart-text-note);
+  letter-spacing:-.011em;
+  color:var(--color-muted-strong);
+  line-height:1.2;
+  white-space:nowrap;
+}
+
+.chart-block-label{
+  font-family:var(--font-text);
+  font-weight:600;
+  font-size:var(--chart-text-label);
+  letter-spacing:-.015em;
+  line-height:1.2;
+  color:var(--color-ink);
+  margin:0;
+  white-space:nowrap;
+}
+.chart-plot{
+  width:100%;
+  display:block;
+  overflow:visible;
+  min-height:0;
+}
+.chart-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:var(--chart-gap);
+  width:100%;
+}
+.chart-source{
+  font-family:var(--font-text);
+  font-weight:400;
+  font-size:var(--chart-text-source);
+  letter-spacing:-.011em;
+  color:var(--color-muted-strong);
+  line-height:1.2;
+  white-space:nowrap;
+  min-width:0;
+}
+.chart-mark{
+  display:block;
+  width:auto;
+  height:var(--chart-mark);
+  flex:none;
+  /* AD swash hangs ~19% below the typographic baseline of the mark. */
+  transform:translateY(calc(var(--chart-mark) * .19));
+}
+
+/* Portrait 1080×1350: one column. Plots absorb leftover height so gaps stay equal. */
+.is-portrait .chart-stage,
+.is-portrait .chart-block{display:contents}
+.is-portrait .chart-plot{flex:1 1 0}
+.is-portrait .chart-block--bar .chart-plot{flex:1.35 1 0}
+.is-portrait .chart-block--line .chart-plot{flex:.9 1 0}
+
+/* Landscape 1200×627: tighter tokens, two equal chart columns. */
+.is-landscape.chart-card{
+  --chart-margin:calc(var(--chart-grid) * 6);
+  --chart-gap:calc(var(--chart-grid) * 3);
+  --chart-legend-row:var(--chart-grid);
+  --chart-mark:calc(var(--chart-grid) * 4);
+  --chart-text-title:34px;
+  --chart-text-label:20px;
+  --chart-text-note:16px;
+  --chart-text-value:20px;
+  --chart-text-cat:16px;
+  --chart-text-axis:16px;
+  --chart-text-source:16px;
+}
+.is-landscape .chart-title{letter-spacing:-.028em}
+.is-landscape .chart-stage{
+  display:flex;
+  flex-direction:row;
+  align-items:stretch;
+  flex:1 1 0;
+  min-height:0;
+  gap:var(--chart-gap);
+  width:100%;
+}
+.is-landscape .chart-block{
+  display:flex;
+  flex-direction:column;
+  flex:1 1 0;
+  min-width:0;
+  min-height:0;
+  gap:var(--chart-gap);
+}
+.is-landscape .chart-plot{flex:1 1 0}

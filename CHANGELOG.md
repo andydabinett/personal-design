@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- LinkedIn data-chart social template (`social/linkedin-chart-*.html`): warm surface, Inter headline, bar + optional line chart driven by a simple config (`social/chart-sample.js`). Default accent is ice (a deeper `#8fc0d8`-family fill); a night-blue variant is included for comparison. Sample uses fictional figures, marked “Example data” in the source line only (nothing sits above the title). Supporting type is sized to stay readable when a 1080×1350 post is viewed on a phone. Layout guidelines (directional) live in `social/README.md`. Render with `npm run render:social`, which warns if labels wrap or overflow.
+
+
 ## v0.2.0 (2026-11-28)
 Lessons from Andy's review of the site redesign (personal-website PR #5), after rogo.com:
 - **Light background goes white.** `--color-paper` changes from `#f4ede2` to `#ffffff` (Rogo `--marketing-bg`). New tokens: `--color-surface` `#f5f4f2` (Rogo warm-white) and `--color-surface-card` `#f2f0ee` (Rogo stone). Beige survives as `--color-cream`, for night text only. Rules and strokes are retuned to neutral (`#e7e5e4`, `#eeedec`, `#c9c5c0`), and a `--color-hairline` token is added. Muted `#6f675c` re-checked: 5.6:1 on white.
