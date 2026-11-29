@@ -10,6 +10,6 @@ The short version:
 - Copy comes only from Andy's site, verbatim. **Never invent stats.**
 - Website restyles are design-only: no layout changes (the one exception is Work Experience as scroll steps), and keep the profile photo.
 - Use the logo files in `assets/logo/` (underline AD). Never redraw them.
-- LinkedIn data-chart graphics are the exception to the serif display rule: Inter headline, warm surface, one accent, ink AD mark. Sample data must be fictional and labeled “Example data.”
+- LinkedIn data-chart graphics are the exception to the serif display rule: Inter headline, warm surface, one accent, ink AD mark. The headline is always first (nothing above it). Sample data must be fictional and labeled “Example data” only in the source line.
 
 To change a token, edit `tokens/tokens.json`, run `npm run build`, commit `dist/`, and tag a new version.

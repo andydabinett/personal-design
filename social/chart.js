@@ -19,7 +19,6 @@
     root.dataset.accent = accent === "ice" ? "ice" : "night";
     root.innerHTML = "";
 
-    const kicker = el("div", "chart-kicker", "Example data");
     const title = el("h1", "chart-title");
     const lines = Array.isArray(data.title) ? data.title : [String(data.title || "")];
     for (const line of lines) title.appendChild(el("span", null, line));
@@ -62,7 +61,7 @@
     logo.alt = "AD monogram";
     foot.appendChild(logo);
 
-    root.append(kicker, title, legend, stage, foot);
+    root.append(title, legend, stage, foot);
   }
 
   function chartBlock(label, kind) {
@@ -83,7 +82,7 @@
     return {
       accent: cs.getPropertyValue("--chart-accent").trim() || cs.getPropertyValue("--color-night").trim(),
       ink: cs.getPropertyValue("--color-ink").trim(),
-      muted: cs.getPropertyValue("--color-muted").trim(),
+      muted: cs.getPropertyValue("--color-muted-strong").trim() || cs.getPropertyValue("--color-muted").trim(),
       bar: cs.getPropertyValue("--color-stroke").trim(),
       grid: cs.getPropertyValue("--color-rule-soft").trim(),
       font: cs.getPropertyValue("--font-text").trim(),
@@ -116,15 +115,16 @@
     return out;
   }
 
-  function niceTicks(max) {
-    for (const count of [5, 4, 6, 3, 2]) {
+  function niceTicks(max, preferFewer) {
+    const counts = preferFewer ? [2, 3, 4] : [3, 2, 4, 5];
+    for (const count of counts) {
       if (Number.isInteger(max / count)) return ticks(max, count);
     }
-    for (const count of [5, 4, 6, 3, 2]) {
+    for (const count of counts) {
       const step = max / count;
       if (Math.round(step * 2) / 2 === step) return ticks(max, count);
     }
-    return ticks(max, 4);
+    return ticks(max, preferFewer ? 2 : 3);
   }
 
   function drawBar(svg, series, colors, compact) {
@@ -137,23 +137,26 @@
 
     const values = items.map((d) => Number(d.value) || 0);
     const max = series.max || niceMax(Math.max(0, ...values) * 1.12);
-    const yTicks = niceTicks(max);
+    const yTicks = niceTicks(max, true);
 
-    const padL = compact ? 36 : 44;
-    const padR = 8;
-    const padT = compact ? 28 : 36;
-    const padB = compact ? 32 : 40;
+    const padL = compact ? 52 : 72;
+    const padR = compact ? 8 : 12;
+    const padT = compact ? 36 : 48;
+    const padB = compact ? 44 : 64;
     const plotW = w - padL - padR;
     const plotH = h - padT - padB;
     const n = Math.max(items.length, 1);
     const gap = plotW / n;
-    const barW = Math.min(compact ? 56 : 72, Math.max(22, gap * 0.42));
+    const barW = Math.min(compact ? 52 : 68, Math.max(22, gap * 0.4));
+    const axisSize = compact ? 16 : 22;
+    const valueSize = compact ? 20 : 28;
+    const catSize = compact ? 16 : 26;
 
     for (const t of yTicks) {
       const y = padT + plotH - (t / max) * plotH;
       svg.appendChild(line(padL, y, w - padR, y, colors.grid, 1));
       if (t === 0) continue;
-      const label = text(padL - 10, y + 4, formatTick(t), colors.muted, compact ? 11 : 12, "end");
+      const label = text(padL - 12, y + 7, formatTick(t), colors.muted, axisSize, "end");
       svg.appendChild(label);
     }
 
@@ -176,16 +179,16 @@
       svg.appendChild(r);
       const val = text(
         x + barW / 2,
-        y - (compact ? 8 : 10),
+        y - (compact ? 10 : 14),
         formatValue(v, series),
         colors.ink,
-        compact ? 13 : 16,
+        valueSize,
         "middle"
       );
       val.setAttribute("font-weight", "500");
       svg.appendChild(val);
       svg.appendChild(
-        text(x + barW / 2, baseline + (compact ? 18 : 22), item.name, colors.muted, compact ? 11 : 13, "middle")
+        text(x + barW / 2, baseline + (compact ? 24 : 34), item.name, colors.muted, catSize, "middle")
       );
     });
   }
@@ -200,13 +203,15 @@
 
     const values = points.map((d) => Number(d.value) || 0);
     const max = series.max || niceMax(Math.max(0, ...values) * 1.18);
-    const yTicks = niceTicks(max);
+    const yTicks = niceTicks(max, true);
+    const valueSize = compact ? 20 : 28;
+    const catSize = compact ? 16 : 26;
 
     // No y-axis numbers on the line chart: every point already has a value label.
-    const padL = compact ? 18 : 20;
-    const padR = compact ? 18 : 20;
-    const padT = compact ? 26 : 32;
-    const padB = compact ? 32 : 40;
+    const padL = compact ? 22 : 28;
+    const padR = compact ? 22 : 28;
+    const padT = compact ? 32 : 44;
+    const padB = compact ? 40 : 58;
     const plotW = w - padL - padR;
     const plotH = h - padT - padB;
     const n = points.length;
@@ -243,10 +248,10 @@
       let lx = x;
       if (compact && i === 0) { anchor = "start"; lx = x + 6; }
       else if (compact && i === xy.length - 1) { anchor = "end"; lx = x - 2; }
-      const val = text(lx, y - (compact ? 12 : 14), formatValue(p.value, series), colors.ink, compact ? 12 : 14, anchor);
+      const val = text(lx, y - (compact ? 14 : 18), formatValue(p.value, series), colors.ink, valueSize, anchor);
       val.setAttribute("font-weight", "500");
       svg.appendChild(val);
-      svg.appendChild(text(x, padT + plotH + (compact ? 18 : 22), p.name, colors.muted, compact ? 11 : 13, "middle"));
+      svg.appendChild(text(x, padT + plotH + (compact ? 26 : 36), p.name, colors.muted, catSize, "middle"));
     });
   }
 

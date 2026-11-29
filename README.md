@@ -68,7 +68,7 @@ window.CHART = {
 npm run render:social   # writes out/linkedin-chart-1080x1350.png (and the other sizes)
 ```
 
-The shipped sample is deliberately fictional and is labeled **Example data**. Never invent real-looking stats.
+The headline is always the first element — nothing sits above it. The shipped sample is deliberately fictional, marked **Example data** only in the source line. Never invent real-looking stats.
 
 ## Licences
 - Code and tokens: MIT.
