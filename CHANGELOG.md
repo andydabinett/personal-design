@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- LinkedIn data-chart social template (`social/linkedin-chart-*.html`): warm surface, Inter headline, bar + optional line chart driven by a simple config (`social/chart-sample.js`). Default accent is ice (a deeper `#8fc0d8`-family fill); a night-blue variant is included for comparison. Sample uses fictional figures, marked “Example data” in the source line only (nothing sits above the title). Supporting type is sized to stay readable when a 1080×1350 post is viewed on a phone. Layout guidelines (directional) live in `social/README.md`. Render with `npm run render:social`, which warns if labels wrap or overflow.
+- LinkedIn data-chart social template (`social/linkedin-chart-*.html`): warm surface, Inter headline, bar + optional line chart driven by a simple config (`social/chart-sample.js`). Default accent is ice (a deeper `#8fc0d8`-family fill); a night-blue variant is included for comparison. Sample uses fictional figures, marked “Example data” in the source line only (nothing sits above the title). Supporting type is sized to stay readable when a 1080×1350 post is viewed on a phone. The footer uses the `@andydabinett` handle (Inter 600, ink) instead of the AD mark. Layout guidelines (directional) live in `social/README.md`. Render with `npm run render:social`, which warns if labels wrap or overflow.
 
 
 ## v0.2.0 (2026-11-28)

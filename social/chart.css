@@ -11,7 +11,7 @@
   --chart-legend-row:calc(var(--chart-grid) * 2);
   --chart-legend-gutter:calc(var(--chart-grid) * 2);
   --chart-swatch:calc(var(--chart-grid) * 2);
-  --chart-mark:calc(var(--chart-grid) * 6);
+  --chart-text-handle:24px;
   --chart-accent:#6fa9c6; /* deeper step of ice #8fc0d8; the link token is too pale on --color-surface */
   --chart-text-title:64px;
   --chart-text-label:28px;
@@ -110,13 +110,16 @@
   white-space:nowrap;
   min-width:0;
 }
-.chart-mark{
-  display:block;
-  width:auto;
-  height:var(--chart-mark);
+.chart-handle{
+  font-family:var(--font-text);
+  font-weight:600;
+  font-size:var(--chart-text-handle);
+  letter-spacing:-.02em;
+  color:var(--color-ink);
+  line-height:1.2;
+  white-space:nowrap;
   flex:none;
-  /* AD swash hangs ~19% below the typographic baseline of the mark. */
-  transform:translateY(calc(var(--chart-mark) * .19));
+  text-align:right;
 }
 
 /* Portrait 1080×1350: one column. Plots absorb leftover height so gaps stay equal. */
@@ -131,7 +134,7 @@
   --chart-margin:calc(var(--chart-grid) * 6);
   --chart-gap:calc(var(--chart-grid) * 3);
   --chart-legend-row:var(--chart-grid);
-  --chart-mark:calc(var(--chart-grid) * 4);
+  --chart-text-handle:18px;
   --chart-text-title:34px;
   --chart-text-label:20px;
   --chart-text-note:16px;
