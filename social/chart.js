@@ -30,6 +30,7 @@
     if (!root) return;
     const accent = root.getAttribute("data-accent") || "ice";
     root.dataset.accent = accent === "night" ? "night" : "ice";
+    root.classList.toggle("has-hbar", !!data.hbar);
     root.removeAttribute("data-layout-check");
     root.removeAttribute("data-layout-errors");
     root.innerHTML = "";
@@ -38,10 +39,22 @@
     const lines = Array.isArray(data.title) ? data.title : [String(data.title || "")];
     for (const line of lines) title.appendChild(el("span", null, line));
 
+    let head = title;
+    if (data.subtitle) {
+      head = el("header", "chart-head");
+      const sub = el("p", "chart-subtitle");
+      const subLines = Array.isArray(data.subtitle) ? data.subtitle : [String(data.subtitle)];
+      for (const line of subLines) sub.appendChild(el("span", null, line));
+      head.append(title, sub);
+    }
+
     const legend = el("div", "chart-legend");
-    for (const item of data.legend || []) {
+    const legendItems = data.legend || (data.hbar && data.hbar.series) || [];
+    for (const item of legendItems) {
       const swatch = el("i", "chart-swatch");
-      if ((item.key || item.swatch) === "accent") swatch.classList.add("is-accent");
+      const key = item.key || item.swatch;
+      if (key === "accent") swatch.classList.add("is-accent");
+      if (key === "night") swatch.classList.add("is-night");
       legend.appendChild(swatch);
       legend.appendChild(el("div", "chart-legend-label", item.label || ""));
       legend.appendChild(el("div", "chart-legend-note", item.note || ""));
@@ -68,11 +81,19 @@
       svgs.push(() => drawLine(svg, data.line, colors, sizes, compact));
     }
 
+    if (data.hbar) {
+      const block = chartBlock(data.hbar.label, "hbar");
+      const svg = plotSvg();
+      block.appendChild(svg);
+      stage.appendChild(block);
+      svgs.push(() => drawHbar(svg, data.hbar, colors, sizes, compact));
+    }
+
     const foot = el("div", "chart-foot");
     foot.appendChild(el("div", "chart-source", data.source || "Example data. Not a real statistic."));
     foot.appendChild(el("div", "chart-handle", data.handle || "@andydabinett"));
 
-    root.append(title, legend, stage, foot);
+    root.append(head, legend, stage, foot);
     void root.offsetHeight; // flush flex layout so SVG clientWidth/Height are real
     svgs.forEach((fn) => fn());
     checkLayout(root);
@@ -98,7 +119,9 @@
       ink: cs.getPropertyValue("--color-ink").trim(),
       muted: cs.getPropertyValue("--color-muted-strong").trim() || cs.getPropertyValue("--color-muted").trim(),
       bar: cs.getPropertyValue("--color-stroke").trim(),
-      grid: cs.getPropertyValue("--color-rule-soft").trim()
+      grid: cs.getPropertyValue("--color-rule-soft").trim(),
+      night: cs.getPropertyValue("--color-night").trim(),
+      surface: cs.getPropertyValue("--color-surface").trim()
     };
   }
 
@@ -114,7 +137,8 @@
       value: num("--chart-text-value", 28),
       cat: num("--chart-text-cat", 24),
       axis: num("--chart-text-axis", 22),
-      catMin: num("--chart-text-axis", 22)
+      catMin: num("--chart-text-axis", 22),
+      group: num("--chart-text-group", 26)
     };
   }
 
@@ -338,6 +362,136 @@
     });
   }
 
+  /* Grouped horizontal bars with optional low/high interval whiskers.
+   * spec: { max?, axisTitle?, decimals?, suffix?, series: [{ key, label }],
+   *         groups: [{ name, short?, values: [{ value, low?, high? }] }] } */
+  function drawHbar(svg, spec, colors, sizes, compact) {
+    const groups = spec.groups || [];
+    const series = spec.series || [];
+    const nG = Math.max(groups.length, 1);
+    const nS = Math.max(series.length, ...groups.map((gr) => (gr.values || []).length), 1);
+    const { w, h } = sizeSvg(svg);
+    const g = sizes.grid;
+    const num = (v, fallback) => (Number.isFinite(Number(v)) && v !== null && v !== undefined ? Number(v) : fallback);
+    const hiOf = (v) => Math.max(num(v.value, 0), num(v.high, num(v.value, 0)));
+
+    const highest = Math.max(0, ...groups.flatMap((gr) => (gr.values || []).map(hiOf)));
+    const max = spec.max || niceMax(highest * 1.05);
+    const xTicks = niceTicks(max, false);
+
+    // Value pills sit just past the whisker; shrink the scale until every pill fits.
+    const pillPad = g;
+    const pillH = snap(sizes.value + g, g);
+    const pillGap = g * 2;
+    const pillW = (label) => measureText(label, sizes.value, 500) + pillPad * 2;
+    let plotW = w;
+    for (const gr of groups) {
+      for (const v of gr.values || []) {
+        const hi = hiOf(v);
+        if (hi <= 0) continue;
+        const need = pillGap + pillW(formatValue(num(v.value, 0), spec));
+        plotW = Math.min(plotW, (w - need) / (hi / max));
+      }
+    }
+    plotW = Math.max(g * 10, Math.floor(plotW));
+    const sx = (v) => (v / max) * plotW;
+
+    // Vertical budget: groups on top, tick row and axis title below.
+    const tickRow = snap(sizes.axis + g * 2, g);
+    const titleRow = spec.axisTitle ? snap(sizes.axis + g * 2, g) : 0;
+    const plotH = h - tickRow - titleRow;
+    const labelRow = snap(sizes.group * 1.2 + g, g);
+    const barGap = g;
+    let groupGap = compact ? g * 3 : g * 5;
+    const fixed = nG * labelRow + (nG - 1) * groupGap + nG * (nS - 1) * barGap;
+    const barH = Math.max(g * 2, Math.min(compact ? 40 : 96, (plotH - fixed) / (nG * nS)));
+    const used = fixed + nG * nS * barH;
+    const spare = Math.max(0, plotH - used);
+    // Leftover height goes into the gaps between groups and below the last one.
+    groupGap += spare / nG;
+
+    for (const t of xTicks) {
+      const x = sx(t);
+      svg.appendChild(line(x, 0, x, plotH, colors.grid, 1));
+    }
+
+    const colorFor = (s, i) => {
+      const key = s && s.key;
+      if (key === "accent") return colors.accent;
+      if (key === "night") return colors.night;
+      if (key === "ink") return colors.ink;
+      if (key === "muted") return colors.bar;
+      return i === 0 ? colors.accent : colors.night;
+    };
+
+    let y = 0;
+    groups.forEach((gr) => {
+      const fit = fitLabel(gr.name, gr.short, w, sizes.group, sizes.catMin);
+      const label = text(0, y + fit.size, fit.text, colors.ink, fit.size, "start");
+      label.setAttribute("font-weight", "500");
+      label.setAttribute("data-role", "group");
+      svg.appendChild(label);
+      y += labelRow;
+
+      (gr.values || []).forEach((v, i) => {
+        const value = num(v.value, 0);
+        const cy = y + barH / 2;
+        svg.appendChild(svgEl("rect", { x: 0, y, width: Math.max(0, sx(value)), height: barH, fill: colorFor(series[i], i) }));
+
+        const low = num(v.low, null);
+        const high = num(v.high, null);
+        if (low !== null && high !== null) {
+          const cap = Math.min(barH * 0.4, g * 3);
+          const sw = compact ? 2 : 3;
+          const segs = [
+            [sx(low), cy, sx(high), cy],
+            [sx(low), cy - cap / 2, sx(low), cy + cap / 2],
+            [sx(high), cy - cap / 2, sx(high), cy + cap / 2]
+          ];
+          // A surface-colored halo keeps the ink whisker readable over any bar fill.
+          for (const s of segs) svg.appendChild(line(...s, colors.surface, sw + 4));
+          for (const s of segs) {
+            const l = line(...s, colors.ink, sw);
+            l.setAttribute("stroke-linecap", "butt");
+            svg.appendChild(l);
+          }
+        }
+
+        const valueLabel = formatValue(value, spec);
+        const px = sx(hiOf(v)) + pillGap;
+        const pw = pillW(valueLabel);
+        svg.appendChild(svgEl("rect", {
+          x: px, y: cy - pillH / 2, width: pw, height: pillH, rx: 6, ry: 6,
+          fill: colors.surface, stroke: colors.bar, "stroke-width": 1.5
+        }));
+        const val = text(px + pillPad, cy + sizes.value * 0.36, valueLabel, colors.ink, sizes.value, "start");
+        val.setAttribute("font-weight", "500");
+        val.setAttribute("data-role", "value");
+        svg.appendChild(val);
+
+        y += barH + barGap;
+      });
+      y += groupGap - barGap;
+    });
+
+    xTicks.forEach((t, i) => {
+      const x = sx(t);
+      const label = formatTick(t);
+      let anchor = "middle";
+      if (i === 0) anchor = "start";
+      else if (i === xTicks.length - 1 && x + measureText(label, sizes.axis) / 2 > w) anchor = "end";
+      const tick = text(x, plotH + snap(sizes.axis + g, g), label, colors.muted, sizes.axis, anchor);
+      tick.setAttribute("data-role", "axis");
+      svg.appendChild(tick);
+    });
+
+    if (spec.axisTitle) {
+      const at = text(plotW / 2, plotH + tickRow + snap(sizes.axis + g, g), spec.axisTitle, colors.muted, sizes.axis, "middle");
+      at.setAttribute("data-role", "axis-title");
+      svg.appendChild(at);
+    }
+  }
+
   function checkLayout(root) {
     const errors = [];
     const box = root.getBoundingClientRect();
@@ -350,7 +504,7 @@
     };
     const slop = 2;
 
-    root.querySelectorAll(".chart-title span, .chart-legend-label, .chart-legend-note, .chart-block-label, .chart-source, .chart-handle").forEach((node) => {
+    root.querySelectorAll(".chart-title span, .chart-subtitle span, .chart-legend-label, .chart-legend-note, .chart-block-label, .chart-source, .chart-handle").forEach((node) => {
       const name = (node.className || node.tagName) + ":" + (node.textContent || "").trim();
       if (node.getClientRects().length > 1) errors.push(name + " wraps");
       if (node.scrollWidth > node.clientWidth + 1) errors.push(name + " overflows");

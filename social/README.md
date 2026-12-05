@@ -75,6 +75,31 @@ Aim to keep category labels on one line and avoid collisions. If a full name doe
 
 Default highlight is ice: a deeper `#8fc0d8`-family fill (`#6fa9c6`) so bars and lines hold on the warm surface. Value labels stay ink. Night blue `#0e1c2b` is the alternate (`linkedin-chart-night-*.html`).
 
+### Grouped horizontal bars (`linkedin-chart-hbar-*.html`)
+
+For "how much does X change Y" comparisons with uncertainty. Each **group** is one comparison (labelled above its bars), each **series** is one population (one bar per group), and optional `low`/`high` draw an interval whisker (e.g. a 95% CI). Config lives in `social/chart-sample-hbar.js`:
+
+```js
+window.CHART = {
+  title: ["Headline line one", "line two"],
+  subtitle: ["Optional muted line under the headline"],
+  hbar: {
+    axisTitle: "Drop in X (percentage points)",
+    decimals: 1, max: 25,
+    series: [{ key: "accent", label: "A", note: "…" }, { key: "night", label: "B", note: "…" }],
+    groups: [{ name: "Condition vs. baseline", short: "Condition", values: [{ value: 14.6, low: 11.4, high: 17.4 }, { value: 20.3, low: 17.1, high: 23.4 }] }]
+  },
+  source: "Example data. Not a real statistic."
+};
+```
+
+- Bars start at the shared left edge; vertical gridlines mark the x ticks, with the axis title centered under them.
+- The whisker is ink with a surface-colored halo, so it reads over ice, night, and the background.
+- Each value sits in a small bordered pill just past the whisker. The scale shrinks until every pill fits inside the plot.
+- Series colors come from `key` (`accent`, `night`, `muted`, `ink`); the legend is built from `series` when no `legend` is given.
+- `subtitle` is optional on every chart and sits `2×` grid under the headline.
+- Landscape puts headline, subtitle, and legend in a left column and the plot on the right, since 627px is too short to stack them.
+
 ### Sample data
 
 Use only figures Andy has approved, or clearly fictional ones with “Example data” in the source line — never in a kicker above the title. Never invent real-looking stats.
